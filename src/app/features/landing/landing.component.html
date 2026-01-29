@@ -1,0 +1,78 @@
+<div class="min-h-screen bg-white">
+  <div class="max-w-5xl mx-auto px-6 py-12 flex flex-col gap-16">
+    <header class="flex items-center justify-between">
+      <div class="text-xl font-semibold tracking-tight text-black">Tricol Portal</div>
+      <div class="flex items-center gap-3">
+        <a routerLink="/auth/login"
+          class="px-4 py-2 text-sm font-medium text-notion-text-secondary hover:text-black transition-colors duration-150">Login</a>
+        <a routerLink="/auth/register"
+          class="px-4 py-2 text-sm font-medium text-white bg-black rounded-md hover:bg-gray-800 transition-colors duration-150">Register</a>
+      </div>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-notion-bg-secondary text-xs uppercase tracking-wide text-notion-text-secondary font-medium">
+          Secure Supply & Stock Suite
+        </div>
+        <h1 class="text-3xl font-semibold leading-tight text-black tracking-tight">
+          Run your procurement, stock, and production flows with confidence.
+        </h1>
+        <p class="text-notion-text-secondary text-base leading-relaxed">
+          Authenticated, permission-driven workspace for suppliers, products, orders, and stock—built for Tricol's
+          teams.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <ng-container *ngIf="isAuthed(); else authCtas">
+            <button (click)="goDashboard()"
+              class="px-4 py-2 rounded-md bg-black text-white font-medium text-sm hover:bg-gray-800 transition-colors duration-150">
+              Go to dashboard
+            </button>
+          </ng-container>
+          <ng-template #authCtas>
+            <a routerLink="/auth/login"
+              class="px-4 py-2 rounded-md bg-black text-white font-medium text-sm hover:bg-gray-800 transition-colors duration-150">
+              Login
+            </a>
+            <a routerLink="/auth/register"
+              class="px-4 py-2 rounded-md border border-notion-border text-notion-text font-medium text-sm hover:bg-notion-bg-secondary transition-colors duration-150">
+              Create account
+            </a>
+          </ng-template>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 text-sm">
+          <div class="bg-white border border-notion-border rounded-lg p-4">
+            <div class="text-xl font-semibold text-black">Suppliers</div>
+            <p class="text-notion-text-secondary mt-1">Manage profiles, contracts, and approvals.</p>
+          </div>
+          <div class="bg-white border border-notion-border rounded-lg p-4">
+            <div class="text-xl font-semibold text-black">Orders</div>
+            <p class="text-notion-text-secondary mt-1">Track, validate, receive, and control costs.</p>
+          </div>
+          <div class="bg-white border border-notion-border rounded-lg p-4">
+            <div class="text-xl font-semibold text-black">Stock</div>
+            <p class="text-notion-text-secondary mt-1">FIFO visibility, alerts, and movements.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="bg-white border border-notion-border rounded-lg p-6 shadow-notion">
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="bg-notion-bg-secondary rounded-lg p-4">
+              <div class="text-xs uppercase text-notion-text-tertiary tracking-wide">Live</div>
+              <div class="text-lg font-semibold text-black mt-1">Suppliers</div>
+              <div class="text-2xl font-semibold text-black mt-1">+20</div>
+            </div>
+            <div class="bg-notion-bg-secondary rounded-lg p-4">
+              <div class="text-xs uppercase text-notion-text-tertiary tracking-wide">Live</div>
+              <div class="text-lg font-semibold text-black mt-1">Orders</div>
+              <div class="text-2xl font-semibold text-black mt-1">+20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

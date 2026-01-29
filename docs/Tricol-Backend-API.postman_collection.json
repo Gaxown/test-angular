@@ -1,0 +1,893 @@
+{
+	"info": {
+		"name": "Tricol Backend API",
+		"description": "Complete API collection for Tricol Supply Chain Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"email\": \"admin@tricol.com\",\n  \"password\": \"Admin@123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/refresh-token",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "refresh-token"]
+						},
+						"description": "Refresh token is read from JWT_REFRESH_TOKEN cookie"
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/profile",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "user", "profile"]
+						},
+						"description": "Get authenticated user profile with authorities"
+					}
+				}
+			]
+		},
+		{
+			"name": "User Management (Admin)",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users?page=0&size=10&sort=username,desc",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "username,desc"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Assign Role to User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"roleId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users/:id/role",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users", ":id", "role"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Modify User Permission",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"permissionId\": 1,\n  \"granted\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users/:id/permissions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users", ":id", "permissions"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User Permissions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users/:id/permissions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users", ":id", "permissions"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Fournisseurs",
+			"item": [
+				{
+					"name": "Get All Fournisseurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					}
+				},
+				{
+					"name": "Get Fournisseur by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Fournisseur",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Fournisseur ABC\",\n  \"email\": \"contact@abc.com\",\n  \"telephone\": \"+212600000000\",\n  \"adresse\": \"123 Rue Example, Casablanca\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					}
+				},
+				{
+					"name": "Update Fournisseur",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Fournisseur ABC Updated\",\n  \"email\": \"contact@abc.com\",\n  \"telephone\": \"+212600000001\",\n  \"adresse\": \"456 Rue Updated, Casablanca\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Fournisseur",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Produits",
+			"item": [
+				{
+					"name": "Get All Produits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits"]
+						}
+					}
+				},
+				{
+					"name": "Get Produit by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Produit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reference\": \"PROD-001\",\n  \"designation\": \"Product Name\",\n  \"unite\": \"KG\",\n  \"prixUnitaire\": 100.00,\n  \"seuilAlerte\": 10\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits"]
+						}
+					}
+				},
+				{
+					"name": "Update Produit",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"designation\": \"Updated Product Name\",\n  \"unite\": \"KG\",\n  \"prixUnitaire\": 120.00,\n  \"seuilAlerte\": 15\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Produit",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Produit Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits/:id/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits", ":id", "stock"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Commandes Fournisseur",
+			"item": [
+				{
+					"name": "Get All Commandes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes"]
+						}
+					}
+				},
+				{
+					"name": "Get Commande by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/:commandeId",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", ":commandeId"],
+							"variable": [
+								{
+									"key": "commandeId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Commande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fournisseurId\": 1,\n  \"dateCommande\": \"2024-01-15\",\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 100,\n      \"prixUnitaire\": 50.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes"]
+						}
+					}
+				},
+				{
+					"name": "Update Commande",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dateCommande\": \"2024-01-16\",\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 150,\n      \"prixUnitaire\": 50.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/:commandeId",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", ":commandeId"],
+							"variable": [
+								{
+									"key": "commandeId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Commande",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/:commandeId",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", ":commandeId"],
+							"variable": [
+								{
+									"key": "commandeId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Commandes by Fournisseur",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/fournisseur/:fournisseurId",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", "fournisseur", ":fournisseurId"],
+							"variable": [
+								{
+									"key": "fournisseurId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Receive Commande",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/:commandeId/reception",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", ":commandeId", "reception"],
+							"variable": [
+								{
+									"key": "commandeId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Validate Commande",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/:commandeId/valider",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", ":commandeId", "valider"],
+							"variable": [
+								{
+									"key": "commandeId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bon Sortie",
+			"item": [
+				{
+					"name": "Get All Bon Sorties",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties"]
+						}
+					}
+				},
+				{
+					"name": "Get Bon Sortie by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Bon Sortie",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"atelier\": \"ATELIER_A\",\n  \"dateSortie\": \"2024-01-15\",\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 50\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties"]
+						}
+					}
+				},
+				{
+					"name": "Update Bon Sortie",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"atelier\": \"ATELIER_B\",\n  \"dateSortie\": \"2024-01-16\",\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 60\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Bon Sortie",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Bon Sorties by Atelier",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties/atelier/:atelier",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties", "atelier", ":atelier"],
+							"variable": [
+								{
+									"key": "atelier",
+									"value": "ATELIER_A"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Validate Bon Sortie",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties/validation/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties", "validation", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel Bon Sortie",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties/annulation/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties", "annulation", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Stock",
+			"item": [
+				{
+					"name": "Get Global Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock"]
+						}
+					}
+				},
+				{
+					"name": "Get Stock by Produit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/produit/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "produit", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Mouvements Historique",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/mouvements",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "mouvements"]
+						}
+					}
+				},
+				{
+					"name": "Get Mouvements by Produit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/mouvements/produit/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "mouvements", "produit", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Valorisation Totale",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/valorisation",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "valorisation"]
+						}
+					}
+				},
+				{
+					"name": "Search Mouvements",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/mouvements/search?dateDebut=2024-01-01&dateFin=2024-12-31&produitId=1&type=ENTREE&page=0&size=20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "mouvements", "search"],
+							"query": [
+								{
+									"key": "dateDebut",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "dateFin",
+									"value": "2024-12-31"
+								},
+								{
+									"key": "produitId",
+									"value": "1"
+								},
+								{
+									"key": "type",
+									"value": "ENTREE"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Audit",
+			"item": [
+				{
+					"name": "Search Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/audit/logs?userId=1&resource=USER&action=CREATE&page=0&size=20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "audit", "logs"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "resource",
+									"value": "USER"
+								},
+								{
+									"key": "action",
+									"value": "CREATE"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

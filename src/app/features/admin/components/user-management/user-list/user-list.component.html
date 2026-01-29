@@ -1,0 +1,121 @@
+<!-- Loading State -->
+@if (userService.isLoading()) {
+<app-loader message="Loading users" />
+}
+
+<!-- Error State -->
+@if (userService.error() && !userService.isLoading()) {
+<div class="p-8 text-center">
+  <svg class="w-12 h-12 text-notion-text-tertiary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+  </svg>
+  <p class="text-notion-text-secondary mb-4">{{ userService.error() }}</p>
+</div>
+}
+
+<!-- Table Content -->
+@if (!userService.isLoading() && !userService.error() && users().length > 0) {
+<div class="overflow-x-auto">
+  <table class="w-full">
+    <thead>
+      <tr class="border-b border-notion-border">
+        <th class="px-4 py-3 text-left">
+          <button (click)="onSortBy('id')"
+            class="flex items-center gap-2 text-xs font-medium text-notion-text-secondary uppercase tracking-wide hover:text-black">
+            ID
+            @if (sortField() === 'id') {
+            <svg class="w-4 h-4" [class.rotate-180]="sortDirection() === 'desc'" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+            </svg>
+            }
+          </button>
+        </th>
+        <th class="px-4 py-3 text-left">
+          <button (click)="onSortBy('username')"
+            class="flex items-center gap-2 text-xs font-medium text-notion-text-secondary uppercase tracking-wide hover:text-black">
+            Username
+            @if (sortField() === 'username') {
+            <svg class="w-4 h-4" [class.rotate-180]="sortDirection() === 'desc'" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+            </svg>
+            }
+          </button>
+        </th>
+        <th class="px-4 py-3 text-left">
+          <button (click)="onSortBy('email')"
+            class="flex items-center gap-2 text-xs font-medium text-notion-text-secondary uppercase tracking-wide hover:text-black">
+            Email
+            @if (sortField() === 'email') {
+            <svg class="w-4 h-4" [class.rotate-180]="sortDirection() === 'desc'" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+            </svg>
+            }
+          </button>
+        </th>
+        <th class="px-4 py-3 text-left">
+          <span class="text-xs font-medium text-notion-text-secondary uppercase tracking-wide">Role</span>
+        </th>
+        <th class="px-4 py-3 text-left">
+          <span class="text-xs font-medium text-notion-text-secondary uppercase tracking-wide">Status</span>
+        </th>
+        <th class="px-4 py-3 text-right">
+          <span class="text-xs font-medium text-notion-text-secondary uppercase tracking-wide">Actions</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user.id) {
+      <tr class="border-b border-notion-border hover:bg-notion-bg-secondary transition-colors duration-150">
+        <td class="px-4 py-3 text-sm text-black font-medium">{{ user.id }}</td>
+        <td class="px-4 py-3 text-sm text-black">{{ user.username }}</td>
+        <td class="px-4 py-3 text-sm text-notion-text-secondary">{{ user.email }}</td>
+        <td class="px-4 py-3">
+          @if (!user.roleName) {
+          <select (change)="onRoleChange(user, $event)"
+            class="px-3 py-1.5 text-sm border border-notion-border rounded-md bg-white text-notion-text focus:border-black focus:ring-1 focus:ring-black cursor-pointer">
+            <option value="" selected disabled>Select Role</option>
+            @for (role of roleOptions(); track role.value) {
+            <option [value]="role.value">{{ role.label }}</option>
+            }
+          </select>
+          } @else {
+          <span class="text-sm text-black">
+            {{ user.roleName}}
+          </span>
+          }
+        </td>
+        <td class="px-4 py-3">
+          <span
+            class="inline-block px-2 py-0.5 text-xs font-medium rounded-md border border-notion-border bg-notion-bg-secondary text-notion-text">
+            {{ user.enabled ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td class="px-4 py-3 text-right">
+          <button (click)="onManagePermissions(user)"
+            class="px-3 py-1.5 text-xs font-medium text-notion-text bg-white border border-notion-border rounded-md hover:bg-notion-bg-secondary transition-colors duration-150"
+            title="View permissions">
+            👁
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+}
+
+<!-- Empty State -->
+@if (!userService.isLoading() && !userService.error() && userService.users().length === 0) {
+<div class="p-12 text-center">
+  <svg class="w-16 h-16 text-notion-border mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+    </path>
+  </svg>
+  <p class="text-notion-text-secondary text-base">No users found</p>
+</div>
+}

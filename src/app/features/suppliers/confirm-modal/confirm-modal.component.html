@@ -1,0 +1,23 @@
+<div class="fixed inset-0 bg-black/20 flex items-center justify-center p-4 z-50" (click)="onBackdropClick($event)">
+  <div class="bg-white rounded-lg shadow-lg max-w-md w-full border border-notion-border"
+    (click)="$event.stopPropagation()">
+    <div class="px-6 py-4 border-b border-notion-border">
+      <h2 class="text-lg font-semibold text-black">{{ title() }}</h2>
+    </div>
+    <div class="px-6 py-4">
+      <p class="text-sm text-notion-text-secondary">{{ message() }}</p>
+    </div>
+    <div class="px-6 py-4 border-t border-notion-border bg-notion-bg-secondary">
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" (click)="cancel.emit()"
+          class="px-4 py-2 text-sm font-medium text-notion-text bg-white border border-notion-border rounded-md hover:bg-notion-bg-secondary transition-colors duration-150">
+          {{ cancelLabel() }}
+        </button>
+        <button type="button" (click)="confirm.emit()"
+          class="px-4 py-2 text-sm font-medium text-white bg-black border border-black rounded-md hover:bg-gray-800 transition-colors duration-150">
+          {{ confirmLabel() }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-black/20 flex items-center justify-center p-4 z-50" (click)="onBackdropClick($event)">
+  <!-- Modal Content -->
+  <div class="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col border border-notion-border"
+    (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="px-6 py-4 border-b border-notion-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-semibold text-black">Manage Permissions</h2>
+          <p class="text-sm text-notion-text-secondary mt-1">
+            {{ user().username }} ({{ user().email }}) • Role: {{ user().roleName || 'UNASSIGNED' }}
+          </p>
+        </div>
+        <button (click)="close.emit()"
+          class="p-1 hover:bg-notion-bg-secondary rounded-md transition-colors duration-150">
+          <svg class="w-5 h-5 text-notion-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="flex-1 overflow-y-auto px-6 py-4">
+      @if (isLoading()) {
+      <app-loader />
+      }
+
+      @if (errorMessage() && !isLoading()) {
+      <div class="p-4 bg-white border border-notion-border rounded-md">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-notion-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <p class="text-notion-text">{{ errorMessage() }}</p>
+        </div>
+        <button (click)="loadPermissions()"
+          class="mt-3 px-4 py-2 text-sm font-medium text-white bg-black rounded-md hover:bg-gray-800 transition-colors duration-150">
+          Retry
+        </button>
+      </div>
+      }
+
+      @if (!isLoading() && !errorMessage()) {
+      <!-- User Info -->
+      <div
+        class="mb-6 p-4 bg-notion-bg-secondary border border-notion-border rounded-md text-sm text-notion-text-secondary">
+        <div class="flex flex-col gap-1">
+          <div><span class="font-medium text-black">Username:</span> {{ user().username }}</div>
+          <div><span class="font-medium text-black">Email:</span> {{ user().email }}</div>
+          <div><span class="font-medium text-black">Role:</span> {{ user().roleName || 'UNASSIGNED' }}</div>
+        </div>
+      </div>
+
+      <!-- Toggle Permissions -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-notion-text mb-3">Permissions</label>
+        <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+          @for (perm of allPermissions; track perm.name) {
+          <div
+            class="flex items-center justify-between px-3 py-2 rounded-md border border-notion-border hover:bg-notion-bg-secondary transition-colors duration-150">
+            <div class="flex flex-col">
+              <span class="text-sm font-medium text-black">{{ perm.name }}</span>
+              <span class="text-xs text-notion-text-secondary">{{ perm.description }}</span>
+            </div>
+            <button (click)="togglePermission(perm)" [disabled]="isUpdating(perm.name)"
+              class="px-3 py-1.5 text-xs font-medium rounded-md border transition-colors duration-150"
+              [class.bg-black]="permissionSet().has(perm.name)" [class.text-white]="permissionSet().has(perm.name)"
+              [class.border-black]="permissionSet().has(perm.name)" [class.bg-white]="!permissionSet().has(perm.name)"
+              [class.text-notion-text]="!permissionSet().has(perm.name)"
+              [class.border-notion-border]="!permissionSet().has(perm.name)">
+              @if (isUpdating(perm.name)) {
+              <div class="animate-spin rounded-full h-3.5 w-3.5 border-b border-current mx-auto"></div>
+              } @else {
+              {{ permissionSet().has(perm.name) ? 'Revoke' : 'Grant' }}
+              }
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Add Permission Section -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-notion-text mb-2">Grant specific permission</label>
+        <div class="flex gap-2">
+          <select
+            class="flex-1 px-3 py-2 border border-notion-border rounded-md text-sm focus:border-black focus:ring-1 focus:ring-black"
+            [ngModel]="selectedPermissionName()" (ngModelChange)="selectedPermissionName.set($event)">
+            <option value="">Select a permission to add...</option>
+            @for (perm of availablePermissions(); track perm.name) {
+            <option [value]="perm.name">{{ perm.name }} - {{ perm.description }}</option>
+            }
+          </select>
+          <button (click)="addPermission()" [disabled]="!selectedPermissionName()"
+            class="px-4 py-2 text-sm font-medium text-white bg-black rounded-md hover:bg-gray-800 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed">
+            Grant
+          </button>
+        </div>
+        @if (availablePermissions().length === 0) {
+        <p class="mt-2 text-xs text-notion-text-tertiary">All permissions have been assigned to this user.</p>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 border-t border-notion-border bg-notion-bg-secondary">
+      <div class="flex items-center justify-end">
+        <button (click)="close.emit()"
+          class="px-4 py-2 text-sm font-medium text-white bg-black border border-black rounded-md hover:bg-gray-800 transition-colors duration-150">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
